@@ -2,13 +2,13 @@
 
 《眼科提要》是山田大圓的眼科著作。千葉大學附屬圖書館亥鼻分館藏本以漢字和片假名抄寫，卷上目錄分列睫毛、眼瞼、淚管和白膜各類病名，正文以圈號和低排小題區分條目。書中夾入另紙，翻起後可見原葉，提供研究日本眼科術語、疾病分類和醫書傳抄的線索。
 
-一冊 108 幅均可定位原圖，提供逐欄本、閱讀本、TXT、JSON、TSV、TEI XML 與 PDF。AI 初錄，尚未逐欄回圖覆核。疑讀另標，未經人工全文校訂。
+一冊 108 幅均可定位原圖，提供逐欄本、閱讀本、TXT、JSON、TSV、TEI XML 與 PDF。兩份獨立 AI 讀稿經逐欄回圖裁定，附校訂紀錄。疑讀另標，未經人工全文校訂。
 
 Ganka teiyō is a work on ophthalmology attributed to Yamada Daien. The manuscript at Chiba University Library combines kanji and katakana. Its opening contents list conditions of the eyelashes, eyelids, tear ducts and the white of the eye. Circles and indented headings divide the entries. An inserted slip and the underlying leaf document how this copy was assembled and read. The text supports the study of eye disease terminology, classification and manuscript transmission in Japan.
 
-All 108 frames link to their images. The release includes column and reading editions in TXT, JSON, TSV, TEI XML and PDF. Initial AI transcription, pending image review. Doubtful readings are marked. No full human collation.
+All 108 frames link to their images. The release includes column and reading editions in TXT, JSON, TSV, TEI XML and PDF. Two independent AI readings checked against the image, with a decision log. Doubtful readings are marked. No full human collation.
 
-**v0.1.0** · [本版下載](https://github.com/poplolioi11/chiba-300054627-ganka-teiyo/releases/tag/v0.1.0) · [書誌](https://kokusho.nijl.ac.jp/biblio/300054627) · [IIIF](https://kokusho.nijl.ac.jp/biblio/300054627/manifest) · [GitHub](https://github.com/poplolioi11/chiba-300054627-ganka-teiyo)
+**v0.2.0** · [本版下載](https://github.com/poplolioi11/chiba-300054627-ganka-teiyo/releases/tag/v0.2.0) · [書誌](https://kokusho.nijl.ac.jp/biblio/300054627) · [IIIF](https://kokusho.nijl.ac.jp/biblio/300054627/manifest) · [GitHub](https://github.com/poplolioi11/chiba-300054627-ganka-teiyo)
 
 ## 閱讀與查證 · Reading and verification
 
@@ -34,20 +34,20 @@ The column files, JSON and TEI preserve 1841 columns across frames 003–107. On
 
 - [版面索引](regions.tsv) 列各幅的圖像區域。x、y 自左上起算，w、h 為寬及高，按 view_width、view_height 與原圖尺寸的比例換算。observed_index 為獨立版面觀察順序。邊界是估計值。
 - The region index gives estimated rectangles in pixels on scaled views. It does not supply individual character coordinates.
-- [small-text.tsv](small-text.tsv) 列 303 段欄內成對的〔 〕，包括小標題、夾注及小字。雙行小註中的分隔符號照錄。start、end 以逐欄原字串 Unicode 碼位從零起算，含括號，終點不含。depth 1 為最外層，2 為其內的註記。欄內位置與讀序不推定為單字座標。
+- [small-text.tsv](small-text.tsv) 列 316 段欄內成對的〔 〕，包括小標題、夾注及小字。雙行小註中的分隔符號照錄。start、end 以逐欄原字串 Unicode 碼位從零起算，含括號，終點不含。depth 1 為最外層，2 為其內的註記。欄內位置與讀序不推定為單字座標。
 - This index covers paired brackets within a column, including short headings and annotations. Paired notes retain their separator. The offsets include the brackets and count Unicode code points from zero with an exclusive end. Nested notes have greater depth. Column positions do not specify individual glyph coordinates.
 
 ## 檔案與限制 · Files and limitations
 
 - [book.json](book.json) 與 [columns.tsv](columns.tsv) 保存逐欄文字。[book.tei.xml](book.tei.xml) 以 pb 標幅、ab 標欄或項目、hi 標欄內成對的〔 〕、unclear 標暫讀、gap 標未辨。XML 已解析及核對字串，未作專門 TEI schema 認證。
-- [uncertainty.tsv](uncertainty.tsv) 索引 25 組行內標記，offset 自欄首第 0 個 Unicode 碼位起，含編輯符號。另見 [annotations.tsv](annotations.tsv) 所列 114 則逐幅說明，兩表可重疊，不可相加為錯字數。
+- [uncertainty.tsv](uncertainty.tsv) 索引 599 組行內標記，offset 自欄首第 0 個 Unicode 碼位起，含編輯符號。另見 [annotations.tsv](annotations.tsv) 所列 589 則逐幅說明，兩表可重疊，不可相加為錯字數。
 - [frames.tsv](frames.tsv) links each IIIF canvas and the source image used for review. SHA-256 values describe those image bytes. [statistics.json](statistics.json) counts marked spans and notes separately.
-- 初錄版尚無覆核訂正表。 This initial edition has no review log.
+- [changes.json](changes.json) 列逐題處理與圖像定位，含保留及待核。對讀[初錄版](https://github.com/poplolioi11/chiba-300054627-ganka-teiyo/tree/v0.1.0)。 The review log records editorial decisions, including unchanged and unresolved readings.
 - JSON and TSV retain the marked columns. TEI XML was parsed and checked against them without a formal TEI schema validation. The uncertainty index counts marked spans from offset zero within each column. Frame notes may overlap with those spans. Neither count measures errors.
 
 ## Methods
 
-<p>AI 依影像逐幅初錄。依右、左面實體直欄定位。目錄上下段以空白區隔，圈號、假名、夾注保留。第 006 幅轉錄覆紙，第 007 幅轉錄底葉。第 059 幅左上有圖，翻起後由第 060 幅讀底葉。兩組重攝保留逐幅資料，連讀本略去第 059、107 幅。</p><p>Initial AI transcription from the images. Each column is indexed by image and side. Spaces separate tiers of the contents. Circles, kana and interlinear notes are retained. Image 006 records the slip and 007 the underlying opening. A drawing covers the upper left of image 059. Image 060 reveals the leaf beneath it. Both repeat openings are retained in the column edition. The reading text skips images 059 and 107.</p>
+<p>兩份獨立 AI 讀稿分開封存，逐幅對照原圖，保留校記與疑讀。依右、左面實體直欄定位。目錄上下段以空白區隔，圈號、假名、夾注保留。第 006 幅轉錄覆紙，第 007 幅轉錄底葉。第 059 幅左上有圖，翻起後由第 060 幅讀底葉。兩組重攝保留逐幅資料，連讀本略去第 059、107 幅。</p><p>Two independent AI readings were checked against the scans. Decisions and uncertainties are recorded. Each column is indexed by image and side. Spaces separate tiers of the contents. Circles, kana and interlinear notes are retained. Image 006 records the slip and 007 the underlying opening. A drawing covers the upper left of image 059. Image 060 reveals the leaf beneath it. Both repeat openings are retained in the column edition. The reading text skips images 059 and 107.</p>
 
 ## Notes
 
@@ -57,6 +57,6 @@ The column files, JSON and TEI preserve 1841 columns across frames 003–107. On
 
 ## 引用和訂正 · Citation and corrections
 
-曲宸宇（Chen-Yu Chu）整理。Chu, Chen-Yu (2026). *《眼科提要》（山田大圓，江戶後期寫本，千葉大學附屬圖書館亥鼻分館，國書 300054627） / Ganka teiyō — A Compendium of Ophthalmology in Edo Japan (Chiba manuscript 55258)*. v0.1.0. GitHub. https://github.com/poplolioi11/chiba-300054627-ganka-teiyo/releases/tag/v0.1.0
+曲宸宇（Chen-Yu Chu）整理。Chu, Chen-Yu (2026). *《眼科提要》（山田大圓，江戶後期寫本，千葉大學附屬圖書館亥鼻分館，國書 300054627） / Ganka teiyō — A Compendium of Ophthalmology in Edo Japan (Chiba manuscript 55258)*. v0.2.0. GitHub. https://github.com/poplolioi11/chiba-300054627-ganka-teiyo/releases/tag/v0.2.0
 
 請透過 [GitHub Issues](https://github.com/poplolioi11/chiba-300054627-ganka-teiyo/issues) 提供版本、幅欄、現讀、建議讀法與原圖依據。Use the version URL and column ID to report a correction. See [rights](LICENSE.md).
